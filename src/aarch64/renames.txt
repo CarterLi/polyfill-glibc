@@ -87,7 +87,7 @@ reallocarray@GLIBC_2.26 polyfill::reallocarray
 // GLIBC_2.27
 copy_file_range@GLIBC_2.27 polyfill::copy_file_range_2_27
 // TODO glob@GLIBC_2.27
-// TODO glob64@GLIBC_2.27
+glob64@GLIBC_2.27 glob64@GLIBC_2.17
 memfd_create@GLIBC_2.27 polyfill::memfd_create
 mlock2@GLIBC_2.27 polyfill::mlock2
 pkey_alloc@GLIBC_2.27 polyfill::pkey_alloc

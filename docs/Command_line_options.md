@@ -22,6 +22,11 @@ Takes as an argument a glibc version, for example `--target-glibc=2.17`. The act
 
 Note that `--target-glibc` is currently only implemented for x86_64 files and aarch64 files. If other architectures are of interest to you, open a GitHub issue so that we can gauge interest.
 
+When targeting glibc before 2.27, `glob64@GLIBC_2.27` is redirected to an
+older `glob64` symbol. This uses the older implementation's behavior: in
+particular, matching dangling symbolic links and `GLOB_ALTDIRFUNC` callbacks
+can behave differently from glibc 2.27's `glob64`.
+
 If there are any strong dependencies that `--target-glibc` cannot remove, then it'll fail and report the problematic dependencies, for example:
 
 ```

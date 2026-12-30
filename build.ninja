@@ -149,6 +149,11 @@ build build/test/getauxval_imp.txt: run_polyfill_glibc_txt build/test/getauxval 
 build build/test/getauxval: link build/test/getauxval.o build/common.o
 build build/test/getauxval.o: cc test/getauxval.c
 
+build build/test/glob64_pf: run_polyfill_glibc build/test/glob64 | polyfill-glibc
+  link_opt = --target-glibc=2.17
+build build/test/glob64: link build/test/glob64.o
+build build/test/glob64.o: cc test/glob64.c
+
 build build/test/syscall_filter.o: cc test/syscall_filter.c
 
 build test: phony test/x86_64 build/test/getauxval.txt
